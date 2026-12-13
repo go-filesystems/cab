@@ -29,6 +29,15 @@ jobs:
           if go tool cover -func=cov.out | grep -vE '100\.0%' | grep -v '^total:'; then
             echo "coverage below 100%"; exit 1
           fi
+  # Known-vulnerability scan of the dependencies and the standard library this
+  # module builds against (audit 2026-12-11: govulncheck was absent).
+  govulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: '1.27.5' }
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
   emulated:
     runs-on: ubuntu-latest
     strategy:
