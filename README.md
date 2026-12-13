@@ -165,7 +165,9 @@ measured on the code before the fix (`TotalAlloc` or wall time around the call):
 ⚠ A *legitimate* cabinet can expand: an MSZIP entry may be 1032× its stored bytes, so
 `ReadFile` of a small cabinet can still return up to a gigabyte. Use `OpenFile` for
 anything whose size you did not choose. `FuzzOpen` ran 100 s (twice) without a
-finding; it also fails any input on which `Open` takes more than 2 s.
+finding; it also fails any input on which `Open` takes more than 2 s. The inputs it
+found interesting are committed under `testdata/fuzz/FuzzOpen`, so a plain
+`go test` replays them, and CI runs `govulncheck`.
 
 ## Names
 
